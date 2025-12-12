@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#00e5ff" />
+    <title>Sally AI Bubbles</title>
+    <meta name="description" content="AI Chat Bubble Concepts" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                cyan: '#00e5ff',
+                blue: '#007bff',
+                dark: '#1a1a2e',
+              }
+            },
+            animation: {
+              'spin-slow': 'spin 8s linear infinite',
+              'bounce-subtle': 'bounce 2s infinite',
+              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Custom Keyframes that are harder to do with pure Tailwind utilities */
+      @keyframes morph {
+        0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+        50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+      }
+      @keyframes sound-bar {
+        0%, 100% { transform: scaleY(1); opacity: 0.8; }
+        50% { transform: scaleY(1.8); opacity: 1; }
+      }
+      @keyframes levitate {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+      }
+      @keyframes ripple-out {
+        0% { transform: scale(0.8); opacity: 0.8; border-width: 2px; }
+        100% { transform: scale(2.2); opacity: 0; border-width: 0px; }
+      }
+      @keyframes scan-line {
+        0% { top: 10%; opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { top: 90%; opacity: 0; }
+      }
+      @keyframes orb-glow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      
+      .animate-morph { animation: morph 6s linear infinite; }
+      .animate-sound-bar { animation: sound-bar 1.2s ease-in-out infinite; }
+      .animate-levitate { animation: levitate 3s ease-in-out infinite; }
+      .animate-ripple { animation: ripple-out 3s infinite linear; }
+      .animate-scan { animation: scan-line 2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
